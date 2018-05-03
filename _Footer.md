@@ -1,63 +1,63 @@
-#blkid
+# blkid
 
-### remove faulty hdd from md0
-mdadm --manage /dev/md0 --fail /dev/sdc1 
+===============remove faulty hdd from md0
+# mdadm --manage /dev/md0 --fail /dev/sdc1 
 
-### remove faulty hdd from md127                 
-mdadm --manage /dev/md127 --fail /dev/sdc1 
+=== remove faulty hdd from md127                 
+# mdadm --manage /dev/md127 --fail /dev/sdc1 
 
-#### add faulty hdd                
-mdadm --manage /dev/md0 --add /dev/sdc1                       
+=== add faulty hdd                
+# mdadm --manage /dev/md0 --add /dev/sdc1                       
 
-mdadmin --assemble --scan
+# mdadmin --assemble --scan
                        
 
-### stop md0
-mdadm --stop /dev/md0                       
+== stop md0
+# mdadm --stop /dev/md0                       
                          
 
-## check rebuild status of attached hdd on md0
-watch -n1 cat /proc/mdstat                  
-mdadm --examine /dev/sdb /dev/sdc /dev/sdd                  
-mdadmin --assemble --scan
-mdadm -A -s --force
+== check rebuild status of attached hdd on md0
+# watch -n1 cat /proc/mdstat                  
+# mdadm --examine /dev/sdb /dev/sdc /dev/sdd                  
+# mdadmin --assemble --scan
+# mdadm -A -s --force
 
-mdadm -A /dev/md0
-mdadm -E /dev/sd[bcd]1
-cat /proc/mdstat
+# mdadm -A /dev/md0
+# mdadm -E /dev/sd[bcd]1
+# cat /proc/mdstat
 
-## mount md0 on OS 
-mount /dev/md0                                      
+== mount md0 on OS 
+# mount /dev/md0                                      
 
- ### add all hdd on md0 forcefully
-mdadm --assemble --force /dev/md0 /dev/sd[bcd]1                 
+====== add all hdd on md0 forcefully
+# mdadm --assemble --force /dev/md0 /dev/sd[bcd]1                 
 
 
 ===Verifying Configuration
-cat /proc/mdstat 
+# cat /proc/mdstat 
 
 ===To get detailed information
-mdadm --detail /dev/md0
+# mdadm --detail /dev/md0
 
 ===Stop/Start(assemble) and remove RAID array
-mdadm --stop /dev/md0
-mdadm --remove /dev/md0
+# mdadm --stop /dev/md0
+# mdadm --remove /dev/md0
 
 ===To start (assemble) a stopped array
-mdadm --asemble /dev/md0
+# mdadm --asemble /dev/md0
 
 ===Managing devices in array==
 
 ====adding a device
 To add a new device to the array :
 
-mdadm --add /dev/md0 /dev/sdd
+# mdadm --add /dev/md0 /dev/sdd
 
 ===removing a device
 We can fail a device (-f) from an array and then remove (-r) it:
 
-mdadm --manage /dev/md0 -f /dev/sdd
-mdadm --manage /dev/mdadm -r /dev/sdd
+# mdadm --manage /dev/md0 -f /dev/sdd
+# mdadm --manage /dev/mdadm -r /dev/sdd
 
 ================================================================
 ==Replacing a Failed Mirror Disk in a Software RAID Array (mdadm)
