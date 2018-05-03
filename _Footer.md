@@ -1,4 +1,4 @@
-blkid
+#blkid
 
 ### remove faulty hdd from md0
 mdadm --manage /dev/md0 --fail /dev/sdc1 
@@ -73,7 +73,7 @@ following command to write all disk caches to the disk:
 # sync
 
 ==Mark the disk as failed
-mdadm --manage /dev/md0 --fail /dev/sdb1
+# mdadm --manage /dev/md0 --fail /dev/sdb1
 
 ==To verify that the disk is failed, check /proc/mdstat:
 
@@ -91,7 +91,7 @@ md1 : active raid1 sda2[0] sdb2[1]
 Failed disk will be marked as “(F)”.
 
 == Remove the disk by mdadm
-mdadm --manage /dev/md0 --remove /dev/sdb1
+# mdadm --manage /dev/md0 --remove /dev/sdb1
 
 == Replace the disk
 Replace the faulty disk with new one
@@ -103,20 +103,20 @@ table on the target disk with that of the source disk
 – use an alternative command if you need to preserve 
 other partition information):
 
-sfdisk -d /dev/sda | sfdisk /dev/sdb
+# sfdisk -d /dev/sda | sfdisk /dev/sdb
 
 == Create mirror
 Create the mirror of the disk:
 
-mdadm --manage /dev/md0 --add /dev/sdb1
+# mdadm --manage /dev/md0 --add /dev/sdb1
 
 ==Verify
 To test the setup, enter the below command:
 
-/sbin/mdadm --detail /dev/md0
+# /sbin/mdadm --detail /dev/md0
 
 The following command will show the current progress of the recovery of the mirror disk:
 
-cat /proc/mdstat
+# cat /proc/mdstat
 
 https://www.thegeekdiary.com/redhat-centos-managing-software-raid-with-mdadm/
